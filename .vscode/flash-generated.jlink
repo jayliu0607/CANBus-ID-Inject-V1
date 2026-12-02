@@ -1,0 +1,9 @@
+device STM32H723VG
+si SWD
+speed 4000
+r
+h
+loadfile "D:\NCUE VR lab\CANBus Attack Simulation\CANBus ID Inject V1\build\Debug\CANBus_ID_Inject_V1.elf"
+r
+g
+exit

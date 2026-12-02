@@ -1,0 +1,29 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "STM32H723VG: J-Link Debug",
+      "type": "jlinkgdbtarget",
+      "request": "launch",
+      "cwd": "${workspaceFolder}",
+      "preLaunchTask": "STM32: Build",
+      "deviceName": "STM32H723VGT6",
+      "deviceCore": "Cortex-M7",
+      "gdb": "C:/Users/qwert/AppData/Local/stm32cube/bundles/gnu-tools-for-stm32/14.3.1+st.2/bin/arm-none-eabi-gdb.exe",
+      "serverExe": "C:/Users/qwert/AppData/Local/stm32cube/bundles/jlink-gdbserver/9.42.0+st.1/bin/JLinkGDBServerCL.exe",
+      "serverCwd": "C:/Users/qwert/AppData/Local/stm32cube/bundles/jlink-gdbserver/9.42.0+st.1/bin",
+      "serverDevice": "STM32H723VG",
+      "serverInterface": "SWD",
+      "serverSpeed": "4000",
+      "serverHost": "localhost",
+      "serverPort": "2331",
+      "runEntry": "main",
+      "imagesAndSymbols": [
+        {
+          "imageFileName": "${workspaceFolder}/build/Debug/CANBus_ID_Inject_V1.elf",
+          "symbolFileName": "${workspaceFolder}/build/Debug/CANBus_ID_Inject_V1.elf"
+        }
+      ]
+    }
+  ]
+}

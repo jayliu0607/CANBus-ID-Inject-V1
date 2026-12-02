@@ -1,0 +1,55 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "STM32: Build",
+      "type": "shell",
+      "command": "cube-cmake",
+      "args": [
+        "--build",
+        "${workspaceFolder}/build/Debug",
+        "--"
+      ],
+      "problemMatcher": [
+        "$gcc"
+      ]
+    },
+    {
+      "label": "STM32: Create J-Link Script",
+      "type": "process",
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\.vscode\\create-flash-script.ps1"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "STM32: Flash with J-Link",
+      "type": "process",
+      "command": "C:\\Users\\qwert\\AppData\\Local\\stm32cube\\bundles\\jlink-gdbserver\\9.42.0+st.1\\bin\\JLink.exe",
+      "args": [
+        "-CommandFile",
+        "${workspaceFolder}\\.vscode\\flash-generated.jlink"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "STM32: Build and Flash",
+      "dependsOrder": "sequence",
+      "dependsOn": [
+        "STM32: Build",
+        "STM32: Create J-Link Script",
+        "STM32: Flash with J-Link"
+      ],
+      "problemMatcher": [],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    }
+  ]
+}
